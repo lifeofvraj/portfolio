@@ -1,0 +1,91 @@
+{
+  "site": {
+    "title": "Resources",
+    "subtitle": "Articles, practical guides, and free downloadables on social media, paid ads, and AI marketing systems by Vraj Shah.",
+    "author": "Vraj Shah",
+    "baseUrl": "https://lifeofvraj.github.io/portfolio/",
+    "linkedin": "https://www.linkedin.com/in/lifeofvraj"
+  },
+  "items": [
+    {
+      "id": "meta-muse-guide-article",
+      "type": "article",
+      "categories": [
+        "articles"
+      ],
+      "title": "Meta Muse Image 2 and Video 2: A Practical Guide for Brand and Performance Marketers",
+      "summary": "What Meta's December 2026 creative models actually do, where they fit in a real ad workflow, and how to test them without diluting your brand.",
+      "date": "2026-12-22",
+      "dateLabel": "December 22, 2026",
+      "author": "Vraj Shah",
+      "slug": "meta-muse-image-2-video-2-practical-guide-marketers",
+      "source": "posts/meta-muse-image-2-video-2-practical-guide-marketers.md",
+      "href": "meta-muse-image-2-video-2-practical-guide-marketers/",
+      "cta": "Read + Download",
+      "metaDescription": "A practical breakdown of Meta Muse, Muse Image 2, and Muse Video 2—specs, rollout, Advantage+ plans, Content Seal, and a 30-minute test for marketers.",
+      "companion": {
+        "title": "Meta Muse Guide PDF",
+        "file": "downloads/meta-muse-guide.pdf",
+        "pages": 7,
+        "fileType": "PDF"
+      },
+      "keywords": [
+        "Meta Muse",
+        "Muse Image 2",
+        "Muse Video 2",
+        "AI marketing",
+        "Advantage+"
+      ],
+      "readingTime": "8 min read"
+    },
+    {
+      "id": "calendar-2027",
+      "type": "download",
+      "categories": [
+        "downloads",
+        "templates"
+      ],
+      "title": "2027 Global Marketing Calendar",
+      "summary": "A 30-page planning guide covering 120+ dated occasions, 48 playbooks, and Meta Ads plus content ideas across 8 regions.",
+      "date": "2026-12-22",
+      "dateLabel": "December 22, 2026",
+      "href": "downloads/2027-Global-Marketing-Calendar-Vraj-Shah.pdf",
+      "file": "downloads/2027-Global-Marketing-Calendar-Vraj-Shah.pdf",
+      "fileType": "PDF",
+      "pages": 30,
+      "cta": "Download PDF",
+      "download": true,
+      "keywords": [
+        "marketing calendar",
+        "2027",
+        "festivals",
+        "Meta Ads",
+        "content planning"
+      ]
+    },
+    {
+      "id": "meta-muse-guide-pdf",
+      "type": "download",
+      "categories": [
+        "downloads"
+      ],
+      "title": "Meta Muse Guide PDF",
+      "summary": "A 7-page visual companion to the Meta Muse article: Image 2, Video 2, references, scoped edits, and how to keep a brand looking like itself.",
+      "date": "2026-12-22",
+      "dateLabel": "December 22, 2026",
+      "href": "downloads/meta-muse-guide.pdf",
+      "file": "downloads/meta-muse-guide.pdf",
+      "fileType": "PDF",
+      "pages": 7,
+      "cta": "Download PDF",
+      "download": true,
+      "relatedArticle": "meta-muse-image-2-video-2-practical-guide-marketers/",
+      "keywords": [
+        "Meta Muse",
+        "PDF",
+        "Muse Image 2",
+        "Muse Video 2"
+      ]
+    }
+  ]
+}
