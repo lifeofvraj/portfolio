@@ -18,6 +18,9 @@ MANIFEST = ROOT / "resources.json"
 SITE_URL = "https://lifeofvraj.github.io/portfolio/"
 
 THEME_BUTTON = """<button class="btn o mode" id="theme" aria-label="Switch to night mode" title="Day or night"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>"""
+FONT_LINKS = """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">"""
 
 
 def esc(value: object) -> str:
@@ -177,7 +180,7 @@ def markdown_to_html(markdown: str) -> str:
 
 def nav_html(home: str, resources: str, current: bool) -> str:
     current_attr = ' aria-current="page"' if current else ""
-    return f"""<nav><div class="w"><a class="logo" href="{home}">VRS.</a><div class="links"><a href="{home}#marketing">Marketing</a><a href="{home}#creative">Creative Direction</a><a href="{home}#work">Case studies</a><a href="{resources}"{current_attr}>Resources</a></div><div class="row act" style="flex-wrap:nowrap">{THEME_BUTTON}<a class="btn s" href="https://www.linkedin.com/in/lifeofvraj" target="_blank" rel="noopener">Let's talk</a></div></div></nav>"""
+    return f"""<nav><div class="w"><a class="logo" href="{home}"><span class="mark" aria-hidden="true">VS</span>Vraj Shah</a><div class="links"><a href="{home}#marketing">Marketing</a><a href="{home}#creative">Creative Direction</a><a href="{home}#work">Case studies</a><a href="{resources}"{current_attr}>Resources</a></div><div class="nav-end"><span class="count">Guides · PDFs</span>{THEME_BUTTON}<a class="btn s" href="https://www.linkedin.com/in/lifeofvraj" target="_blank" rel="noopener">Let's talk</a></div></div></nav>"""
 
 
 def footer_html(home: str, resources: str) -> str:
@@ -198,6 +201,8 @@ def page_shell(
     body: str,
     extra_head: str = "",
 ) -> str:
+    site_css = "../../site.css" if css_href.startswith("../") else "../site.css"
+    favicon = "../../favicon.svg" if css_href.startswith("../") else "../favicon.svg"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -214,7 +219,9 @@ def page_shell(
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
-{extra_head}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&family=DM+Mono&display=swap">
+<link rel="icon" href="{esc(favicon)}" type="image/svg+xml">
+{extra_head}{FONT_LINKS}
+<link rel="stylesheet" href="{esc(site_css)}">
 <link rel="stylesheet" href="{esc(css_href)}">
 </head>
 <body>
@@ -270,12 +277,13 @@ def build_hub(manifest: dict) -> None:
     body = f"""<main>
 <section class="w hero-res">
   <a class="back" href="../">← Portfolio</a>
-  <h1>{esc(site["title"])}</h1>
+  <p class="eyebrow">A practical library</p>
+  <h1>Resources</h1>
   <p class="lead">{esc(site["subtitle"])}</p>
 </section>
 <section class="w" style="padding-bottom:20px">
   <div class="toolbar">
-    <div class="tabs" role="group" aria-label="Filter resources">
+    <div class="filter" role="group" aria-label="Filter resources">
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="articles" aria-pressed="false">Articles</button>
       <button type="button" data-filter="downloads" aria-pressed="false">Downloads</button>
@@ -288,12 +296,26 @@ def build_hub(manifest: dict) -> None:
   </div>
   <p class="empty" id="resource-empty" hidden>No resources match that filter.</p>
 </section>
+<section class="w">
+  <div class="callout">
+    <p class="eyebrow">Downloads</p>
+    <h2>Keep the guides open while you work.</h2>
+    <p>PDFs download instantly. There is no email gate.</p>
+    <div class="row">
+      <a class="btn" href="downloads/meta-muse-guide.pdf" download>Download the Meta Muse guide</a>
+      <a class="btn o" href="downloads/2027-Global-Marketing-Calendar-Vraj-Shah.pdf" download>Download the 2027 calendar</a>
+    </div>
+  </div>
+</section>
 <section class="w end">
-  <h2>Want this built for your brand?</h2>
-  <p>Tell me what you are launching. I will tell you what I would post, test, or download first.</p>
-  <div class="row">
-    <a class="btn" href="{esc(site["linkedin"])}" target="_blank" rel="noopener">Message me on LinkedIn</a>
-    <a class="btn o" href="../">Back to the portfolio</a>
+  <div class="end-card">
+    <p class="eyebrow">Let's work</p>
+    <h2>Want this built for your brand?</h2>
+    <p>Tell me what you are launching. I will tell you what I would post, test, or download first.</p>
+    <div class="row">
+      <a class="btn" href="{esc(site["linkedin"])}" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn o" href="../">Back to the portfolio</a>
+    </div>
   </div>
 </section>
 </main>"""
@@ -330,6 +352,7 @@ def build_article(item: dict, site: dict) -> None:
         if pages:
             meta = f"{meta} · {pages} pages"
         download_block = f"""<aside class="dl-card">
+  <p class="eyebrow">Download</p>
   <p class="why">{esc(meta)}</p>
   <h2>{esc(companion.get("title") or "Download the guide")}</h2>
   <p>A visual companion you can keep open while you test Muse Image 2 and Muse Video 2. Instant download, no email gate.</p>
@@ -344,22 +367,27 @@ def build_article(item: dict, site: dict) -> None:
     # page_shell already writes twitter:card summary; extra_head comes before fonts, keep one card tag by overriding later.
     body = f"""<main>
 <article class="w article-wrap">
-  <div class="article">
-    <a class="back" href="../">← Resources</a>
-    <p class="why">Article</p>
-    <h1>{esc(item["title"])}</h1>
-    <p class="dek">{esc(item["summary"])}</p>
-    <div class="byline"><span>{esc(item.get("author") or "Vraj Shah")}</span><span>{esc(item.get("dateLabel") or item.get("date") or "")}</span><span>{esc(item["readingTime"])}</span></div>
-    {download_block}
-    {body_html}
+  <div class="article-shell">
+    <div class="article">
+      <a class="back" href="../">← Resources</a>
+      <p class="eyebrow">A practical guide</p>
+      <h1>{esc(item["title"])}</h1>
+      <p class="dek">{esc(item["summary"])}</p>
+      <div class="byline"><span class="pill">{esc(item.get("author") or "Vraj Shah")}</span><span class="chip">{esc(item.get("dateLabel") or item.get("date") or "")}</span><span class="chip">{esc(item["readingTime"])}</span></div>
+      {download_block}
+      {body_html}
+    </div>
   </div>
 </article>
 <section class="w end">
-  <h2>Want this built for your brand?</h2>
-  <p>If you want Meta creative, paid social, or a content system handled with the same care, start with a conversation.</p>
-  <div class="row">
-    <a class="btn" href="{esc(site["linkedin"])}" target="_blank" rel="noopener">Message me on LinkedIn</a>
-    <a class="btn o" href="../">More resources</a>
+  <div class="end-card">
+    <p class="eyebrow">Let's work</p>
+    <h2>Want this built for your brand?</h2>
+    <p>If you want Meta creative, paid social, or a content system handled with the same care, start with a conversation.</p>
+    <div class="row">
+      <a class="btn" href="{esc(site["linkedin"])}" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn o" href="../">More resources</a>
+    </div>
   </div>
 </section>
 </main>"""

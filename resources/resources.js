@@ -3,7 +3,7 @@
   if (themeBtn) {
     themeBtn.onclick = function () {
       var e = document.documentElement;
-      var d = e.dataset.theme ? e.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+      var d = e.dataset.theme === 'dark';
       e.dataset.theme = d ? 'light' : 'dark';
       this.setAttribute('aria-label', 'Switch to ' + (d ? 'night' : 'day') + ' mode');
     };
