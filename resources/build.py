@@ -224,7 +224,7 @@ def page_shell(
 <link rel="stylesheet" href="{esc(site_css)}">
 <link rel="stylesheet" href="{esc(css_href)}">
 </head>
-<body>
+<body class="muse">
 {nav_html(home, resources, current_resources)}
 {body}
 {footer_html(home, resources)}
