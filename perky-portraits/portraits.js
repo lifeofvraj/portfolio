@@ -9,7 +9,7 @@
     };
   }
 
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.gal button'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.shot button'));
   var box = document.getElementById('lb');
   if (!box || !buttons.length) return;
   var img = box.querySelector('img');
@@ -21,7 +21,8 @@
     var pic = buttons[i].querySelector('img');
     img.src = pic.getAttribute('data-full') || pic.currentSrc || pic.src;
     img.alt = pic.alt;
-    cap.textContent = buttons[i].parentNode.querySelector('figcaption').textContent;
+    var caption = buttons[i].parentNode.querySelector('figcaption');
+    cap.textContent = caption ? caption.textContent : pic.alt;
     box.hidden = false;
     document.body.style.overflow = 'hidden';
     box.querySelector('.x').focus();
