@@ -177,7 +177,7 @@ def markdown_to_html(markdown: str) -> str:
 
 def nav_html(home: str, resources: str, current: bool) -> str:
     current_attr = ' aria-current="page"' if current else ""
-    return f"""<nav><div class="w"><a class="logo" href="{home}">VRS.</a><div class="links"><a href="{home}#marketing">Marketing</a><a href="{home}#creative">Creative Direction</a><a href="{home}#work">Case studies</a><a href="{resources}"{current_attr}>Resources</a></div><div class="row act" style="flex-wrap:nowrap">{THEME_BUTTON}<a class="btn s" href="https://www.linkedin.com/in/lifeofvraj" target="_blank" rel="noopener">Let's talk</a></div></div></nav>"""
+    return f"""<nav><div class="w"><a class="logo" href="{home}">VRS.</a><div class="links"><a href="{home}#marketing">Marketing</a><a href="{home}#creative">Creative Direction</a><a href="{home}#work">Case studies</a><a href="{home}#videos">Video Campaigns</a><a href="{resources}"{current_attr}>Resources</a></div><div class="row act" style="flex-wrap:nowrap">{THEME_BUTTON}<a class="btn s" href="https://www.linkedin.com/in/lifeofvraj" target="_blank" rel="noopener">Let's talk</a></div></div></nav>"""
 
 
 def footer_html(home: str, resources: str) -> str:
