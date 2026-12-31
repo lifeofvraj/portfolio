@@ -15,7 +15,7 @@ h3{font-size:22px}p{margin:0}a{color:inherit}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--ln)}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
 .logo{font:800 22px var(--d);text-decoration:none}
-.links{display:flex;gap:20px}.links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.links a{text-decoration:none;font-weight:600;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:20px}.links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.links a{text-decoration:none;font-weight:600;font-size:15px}
 @media(max-width:640px){nav .w{height:auto;flex-wrap:wrap;padding-block:10px 0}.links{order:3;width:100%;justify-content:center;padding-block:8px;border-top:1px solid var(--ln);gap:16px}.links a{font-size:14px}}
 .btn{display:inline-block;font:600 15px var(--b);padding:12px 20px;border-radius:99px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);text-decoration:none;cursor:pointer}
 .btn.o{background:transparent;color:var(--fg)}.btn.s{padding:8px 15px;font-size:14px}
