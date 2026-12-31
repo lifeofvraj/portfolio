@@ -6,7 +6,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 var(--b);overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-img{max-width:100%}
+img{max-width:100%}picture{display:contents}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .w{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
